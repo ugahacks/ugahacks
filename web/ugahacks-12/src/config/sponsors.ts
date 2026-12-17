@@ -1,34 +1,56 @@
+import type { StaticImageData } from "next/image";
+import cox from "~/assets/sponsors/cox.png";
+import jackrabbit from "~/assets/sponsors/jackrabbit.png";
+import ncrVoyix from "~/assets/sponsors/ncr-voyix.png";
+import stateFarm from "~/assets/sponsors/state-farm.png";
+import tractian from "~/assets/sponsors/tractian.png";
+
+export type Sponsor = {
+  name: string;
+  logo?: StaticImageData;
+  url?: string;
+  /** Kept out of the grid until the sponsorship team confirms the deal. */
+  hidden?: boolean;
+};
+
 /**
- * Sponsors and Individual Donors, still placeholder content, because the
- * Figma's Sponsors and Donors grids also still draw blank slot cards.
- * Shaped so a real name, logo, or link can replace a slot without touching
- * `LogoGrid.tsx` or its layout. `logo` and `url` stay optional until an asset
- * and link exist.
+ * UGAHacks 12 sponsors, alphabetical. The grid gives every sponsor the same
+ * size because the site has no tier data yet.
  *
- * Nine sponsor names became legible elsewhere in the Figma on 2026-08-27
- * even though the grids stayed blank. Cox, NCR Voyix, Tractian, State Farm,
- * Palantir, AWS, Google Cloud, MLH, and IEEE all appear as named sessions in
- * `src/config/schedule.ts`, and the photo-carousel frame shows an attendee
- * whose shirt lists Cox, State Farm, NCR Voyix, Tractian, and MLH. None of
- * them are promoted into the arrays below, because the design gives no tier,
- * ordering, or logo treatment, and putting them here would mean guessing at
- * sponsorship levels. Fill these in when marketing supplies logos and tiers.
+ * Visible sponsors are the five with invoices in the UGAHacks 12 shared drive
+ * (Sponsorship/Invoices). The hidden sponsors stay pending until the
+ * sponsorship team confirms them. To show one, give it a logo in
+ * `src/assets/sponsors/` and delete its `hidden` flag.
  *
- * Slot counts match the grid dimensions in the spec. Sponsors is 3x3, so
- * nine. Individual Donors is five columns with room to grow.
+ * The Cox, NCR Voyix, State Farm, and Tractian logos come from the UGAHacks 11
+ * site. The Jackrabbit logo comes from jackrabbittech.com.
  */
-export const SPONSORS: { name: string; logo?: string; url?: string }[] = [
-  { name: "Sponsor Slot 1" },
-  { name: "Sponsor Slot 2" },
-  { name: "Sponsor Slot 3" },
-  { name: "Sponsor Slot 4" },
-  { name: "Sponsor Slot 5" },
-  { name: "Sponsor Slot 6" },
-  { name: "Sponsor Slot 7" },
-  { name: "Sponsor Slot 8" },
-  { name: "Sponsor Slot 9" },
+export const SPONSORS: Sponsor[] = [
+  { name: "AWS", url: "https://aws.amazon.com/", hidden: true },
+  { name: "Cox", logo: cox, url: "https://www.cox.com/" },
+  { name: "Dell", url: "https://www.dell.com/", hidden: true },
+  {
+    name: "Jackrabbit Technologies",
+    logo: jackrabbit,
+    url: "https://jackrabbittech.com/",
+  },
+  { name: "NCR Voyix", logo: ncrVoyix, url: "https://www.ncrvoyix.com/" },
+  { name: "State Farm", logo: stateFarm, url: "https://www.statefarm.com/" },
+  { name: "Tractian", logo: tractian, url: "https://tractian.com/en" },
+  {
+    name: "UGA School of Computing",
+    url: "https://computing.uga.edu/",
+    hidden: true,
+  },
+  { name: "UGA SGA", url: "https://sga.uga.edu/", hidden: true },
 ];
 
+export const VISIBLE_SPONSORS = SPONSORS.filter((sponsor) => !sponsor.hidden);
+
+/**
+ * Placeholder donor slots. Nothing reads this yet. `IndividualDonors.tsx`
+ * renders the design team's donor wall image instead.
+ */
 export const DONORS: { name: string; logo?: string; url?: string }[] = [
   { name: "Donor Slot 1" },
   { name: "Donor Slot 2" },
