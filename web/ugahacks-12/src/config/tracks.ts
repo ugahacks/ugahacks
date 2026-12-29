@@ -34,15 +34,13 @@ export const TRACKS: {
   /** Short description shown inside the opened folder. Copy pending. */
   description?: string;
 }[] = [
-  { file: "01", name: "Best First Time Hacker" },
-  { file: "02", name: "Best Game Project" },
-  { file: "03", name: "Ground Up Model" },
-  { file: "04", name: "Best Hardware Project" },
-  { file: "05", name: "Best Solo Project" },
-  { file: "06", name: "Best Overall Project" },
+  { file: "01", name: "Best Overall Project" },
+  { file: "02", name: "Best Solo Project" },
+  { file: "03", name: "Best First-Time Hacker Project" },
+  { file: "04", name: "Best AI Integration " },
   // The design's own interim copy for the two undecided tracks. Title case
   // here to match the rest of the array; the comp renders every track name
   // uppercase, which is a type treatment rather than content.
-  { file: "07", name: "Coming Soon..." },
-  { file: "08", name: "Coming Soon..." },
+  { file: "05", name: "Best Hardware Project" },
+  { file: "06", name: "Best Break in the Case (Best Themed Project)" },
 ];
