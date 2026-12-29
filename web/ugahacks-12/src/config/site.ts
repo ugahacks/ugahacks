@@ -15,5 +15,5 @@ export const REGISTER_URL = "https://mybyte.ugahacks.com/";
 
 export const RECAP_YT_VIDEO_ID = "iRT-PiGHJqI";
 
-/** "Visit Team Page" link under the Team photo. */
-export const TEAM_PAGE_URL = "https://ugahacks.com";
+/** "Visit Team Page" link under the Team photo. It opens the roster on ugahacks.com. */
+export const TEAM_PAGE_URL = "https://ugahacks.com/#team";
